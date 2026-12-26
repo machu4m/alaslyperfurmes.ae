@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "Alasly",
+    "name": "Al Asly",
     "tagline": "The Original Scent of You"
   },
   "nav": {
@@ -144,20 +144,16 @@
   },
    "journal": {
     "title": "Journal",
-    "subtitle": "Scent guides and stories from Alasly",
+    "subtitle": "Scent guides and stories from Al Asly",
     "readMore": "Read More",
     "shopRelatedTitle": "Shop {families} Perfumes"
   },
   "footer": {
-    "aboutTitle": "Alasly",
+    "aboutTitle": "Al Asly",
     "aboutBody": "Premium Arabian perfumery, crafted for the modern GCC.",
     "shopTitle": "Shop",
     "companyTitle": "Company",
     "supportTitle": "Support",
-    "newsletterTitle": "Join Our List",
-    "newsletterBody": "Be the first to know about new releases and offers.",
-    "newsletterPlaceholder": "Your email address",
-    "newsletterCta": "Subscribe",
     "rights": "All rights reserved."
   },
   "common": {

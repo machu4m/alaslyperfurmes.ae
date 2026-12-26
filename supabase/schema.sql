@@ -1,5 +1,5 @@
 -- =====================================================================
--- Alasly Perfumes — Supabase / Postgres schema
+-- Al Asly Perfumes — Supabase / Postgres schema
 -- Bilingual (EN/AR) product catalog + orders for a perfume ecommerce site.
 -- Run this against a fresh Supabase project (SQL editor or `supabase db push`).
 -- =====================================================================

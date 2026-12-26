@@ -51,7 +51,7 @@ export function AddToCart({ product }: { product: Product }) {
     setTimeout(() => setJustAdded(false), 2000);
   }
 
-  const waMessage = `Hello Alasly, I'd like to order ${productName} (${formatVariant(locale, variant)}) x${quantity}.`;
+  const waMessage = `Hello Al Asly, I'd like to order ${productName} (${formatVariant(locale, variant)}) x${quantity}.`;
 
   return (
     <div className="space-y-6">

@@ -14,7 +14,7 @@ insert into scent_families (slug, name_en, name_ar, sort_order) values
 
 insert into collections (slug, name_en, name_ar, description_en, description_ar, is_featured, sort_order) values
   ('bestsellers', 'Bestsellers', 'الأكثر مبيعاً', 'Our most loved fragrances.', 'أكثر عطورنا محبة لدى عملائنا.', true, 1),
-  ('signature-collection', 'Signature Collection', 'مجموعة التوقيع', 'Where the Alasly story began.', 'من هنا بدأت حكاية الأصلي.', true, 2),
+  ('signature-collection', 'Signature Collection', 'مجموعة التوقيع', 'Where the Al Asly story began.', 'من هنا بدأت حكاية الأصلي.', true, 2),
   ('limited-edition', 'Limited Edition', 'إصدار محدود', 'Rare blends, produced in small batches.', 'مزيج نادر يُصنع بكميات محدودة.', false, 3);
 
 -- ---------------------------------------------------------------------
