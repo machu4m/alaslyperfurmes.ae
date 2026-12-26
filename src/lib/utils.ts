@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/types";
+import type { Locale, Product, ProductVariant } from "@/lib/types";
 
 export function formatPrice(amount: number, locale: Locale, currency = "AED") {
   return new Intl.NumberFormat(locale === "ar" ? "ar-AE" : "en-AE", {
@@ -6,6 +6,25 @@ export function formatPrice(amount: number, locale: Locale, currency = "AED") {
     currency,
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/** "100ml", or "100ml · Tester" when the variant has a label. */
+export function formatVariant(
+  locale: Locale,
+  variant: { size_ml: number; label_en?: string | null; label_ar?: string | null }
+) {
+  const size = locale === "ar" ? `${variant.size_ml} مل` : `${variant.size_ml}ml`;
+  const label = locale === "ar" ? variant.label_ar : variant.label_en;
+  return label ? `${size} · ${label}` : size;
+}
+
+/**
+ * The variant a product is represented by in grids and price sorting: its
+ * default (the standard bottle), not the cheapest — which could be a 2ml
+ * miniature or a tester.
+ */
+export function displayVariant(product: Product): ProductVariant | null {
+  return product.variants.find((v) => v.is_default) ?? product.variants[0] ?? null;
 }
 
 export function cx(...classes: Array<string | false | null | undefined>) {

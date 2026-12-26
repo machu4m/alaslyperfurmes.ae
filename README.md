@@ -1,6 +1,6 @@
-# Alasly | الأصلي
+# Al Asly | الأصلي
 
-Bilingual (Arabic/English) ecommerce + brand website for Alasly, a perfume
+Bilingual (Arabic/English) ecommerce + brand website for Al Asly, a perfume
 brand targeting the GCC/Middle East market. Next.js (App Router) storefront
 with a Supabase/Postgres product catalog, Stripe + Cash on Delivery
 checkout, and full RTL support.

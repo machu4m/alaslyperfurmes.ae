@@ -9,7 +9,7 @@ export function WhatsAppButton() {
 
   return (
     <a
-      href={whatsAppLink("Hello Alasly, I'd like to ask about your perfumes.")}
+      href={whatsAppLink("Hello Al Asly, I'd like to ask about your perfumes.")}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-5 end-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-lg transition hover:brightness-95"

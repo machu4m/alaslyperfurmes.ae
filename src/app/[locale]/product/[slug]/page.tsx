@@ -119,9 +119,11 @@ export default async function ProductPage({
             <AddToCart product={product} />
           </div>
 
-          <div className="mt-12 border-t border-ink-900/10 pt-8">
-            <NotesPyramid notes={product.notes} />
-          </div>
+          {product.notes.length > 0 && (
+            <div className="mt-12 border-t border-ink-900/10 pt-8">
+              <NotesPyramid notes={product.notes} />
+            </div>
+          )}
 
           {description && (
             <div className="mt-10 border-t border-ink-900/10 pt-8">

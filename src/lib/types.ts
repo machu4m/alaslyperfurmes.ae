@@ -21,6 +21,13 @@ export interface Collection {
   is_featured: boolean;
 }
 
+export interface Brand {
+  id: string;
+  slug: string;
+  name_en: string;
+  name_ar: string;
+}
+
 export interface ProductNote {
   id: string;
   position: NotePosition;
@@ -33,6 +40,9 @@ export interface ProductVariant {
   id: string;
   sku: string;
   size_ml: number;
+  /** "Tester", "Luxe Edition", ... — null for a standard boxed bottle. */
+  label_en: string | null;
+  label_ar: string | null;
   price: number;
   /** Crossed-out "before" price used in the price-transparency display. */
   retail_price: number | null;
@@ -74,9 +84,11 @@ export interface Product {
   images: ProductImage[];
   notes: ProductNote[];
   scent_families: ScentFamily[];
+  brand: Brand | null;
 }
 
 export interface ProductFilters {
+  brand?: string;
   gender?: Gender;
   scentFamily?: string;
   minPrice?: number;
@@ -93,6 +105,9 @@ export interface CartItem {
   name_ar: string;
   image: string | null;
   size_ml: number;
+  /** Optional: carts saved before labels existed don't have these. */
+  label_en?: string | null;
+  label_ar?: string | null;
   price: number;
   quantity: number;
   stock_quantity: number;
@@ -108,6 +123,8 @@ export interface OrderConfirmationItem {
   product_name_en: string;
   product_name_ar: string;
   size_ml: number;
+  variant_label_en?: string | null;
+  variant_label_ar?: string | null;
   quantity: number;
   batch_code: string | null;
 }

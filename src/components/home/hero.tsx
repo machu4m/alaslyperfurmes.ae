@@ -15,7 +15,7 @@ export function Hero() {
 
       <div className="container-page relative z-10 flex flex-col items-center text-center">
         <p className="text-xs font-medium uppercase tracking-widest2 text-sand-300">
-          Alasly · الأصلي
+          Al Asly · الأصلي
         </p>
         <h1 className="mt-6 max-w-3xl font-serif font-arabicDisplay text-4xl leading-tight sm:text-5xl lg:text-6xl">
           {t("heroTitle")}

@@ -1,6 +1,8 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { displayVariant } from "@/lib/utils";
 import type {
+  Brand,
   Collection,
   JournalPost,
   Product,
@@ -16,7 +18,8 @@ const PRODUCT_SELECT = `
   gender, concentration_en, concentration_ar,
   currency, is_featured,
   meta_title_en, meta_title_ar, meta_description_en, meta_description_ar,
-  variants:product_variants(id, sku, size_ml, price, retail_price, stock_quantity, is_default),
+  variants:product_variants(id, sku, size_ml, label_en, label_ar, price, retail_price, stock_quantity, is_default),
+  brand:brands(id, slug, name_en, name_ar),
   images:product_images(id, url, alt_en, alt_ar, is_primary, sort_order),
   notes:product_notes(id, position, name_en, name_ar, sort_order),
   scent_families:product_scent_families(is_primary, scent_family:scent_families(id, slug, name_en, name_ar, sort_order))
@@ -64,6 +67,10 @@ export async function getProducts(
     );
   }
 
+  if (filters.brand) {
+    products = products.filter((p) => p.brand?.slug === filters.brand);
+  }
+
   if (filters.size) {
     products = products.filter((p) =>
       p.variants.some((v) => v.size_ml === filters.size)
@@ -71,7 +78,7 @@ export async function getProducts(
   }
 
   const priceOf = (p: Product) =>
-    Math.min(...p.variants.map((v) => v.price), Infinity);
+    displayVariant(p)?.price ?? Infinity;
 
   if (filters.minPrice != null) {
     products = products.filter((p) => priceOf(p) >= filters.minPrice!);
@@ -180,6 +187,17 @@ export async function getScentFamilies(): Promise<ScentFamily[]> {
   const { data, error } = await supabase
     .from("scent_families")
     .select("id, slug, name_en, name_ar, sort_order")
+    .order("sort_order");
+
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function getBrands(): Promise<Brand[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("brands")
+    .select("id, slug, name_en, name_ar")
     .order("sort_order");
 
   if (error) throw error;

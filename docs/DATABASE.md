@@ -15,6 +15,8 @@ Postgres schema, designed for [Supabase](https://supabase.com). Files live in `/
 
 ## Entity overview
 
+brands (1) ──< products
+product_variants (1) ── variant_costs (dealer cost — private, service_role only)
 products (1) ──< product_variants (size / price / stock — what's actually sold)
 products (1) ──< product_notes (top / middle / base scent notes)
 products (1) ──< product_images
@@ -121,3 +123,14 @@ Markdown links written as relative paths without a locale prefix (e.g.
 automatically at render time, matching whichever locale the post is being
 read in — so the `content_en` and `content_ar` copies of a post never need
 separately-prefixed links.
+
+## Real catalog, costs and stock
+
+This repo is public, so the real product import (prices, stock, dealer cost)
+is **not** committed. Keep it as `*.private.sql`, which `.gitignore` excludes.
+
+Order for a new project: `schema.sql`, then the private import. For a database
+created before brands existed: run `migrations/20261226_brands_variant_labels_costs.sql`
+first, then the private import.
+
+Never add dealer cost to `product_variants`: that table is publicly readable.

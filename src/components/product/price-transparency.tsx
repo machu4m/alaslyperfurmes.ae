@@ -15,7 +15,7 @@ interface PriceTransparencyProps {
 }
 
 /**
- * Alasly's signature price-transparency block: retail price crossed out,
+ * Al Asly's signature price-transparency block: retail price crossed out,
  * the actual Al Asly price, and the savings called out — not styled as a
  * discount badge, but as a quiet proof point that the price is honest.
  * Reused as-is on product cards and the product detail page; the "compact"

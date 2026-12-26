@@ -35,6 +35,7 @@
     "filters": {
       "title": "التصفية",
       "clearAll": "مسح الكل",
+      "brand": "العلامة التجارية",
       "gender": "الفئة",
       "genderMen": "رجالي",
       "genderWomen": "نسائي",
@@ -153,10 +154,6 @@
     "shopTitle": "المتجر",
     "companyTitle": "الشركة",
     "supportTitle": "الدعم",
-    "newsletterTitle": "انضم إلى قائمتنا",
-    "newsletterBody": "كن أول من يعرف عن إصداراتنا الجديدة وعروضنا.",
-    "newsletterPlaceholder": "بريدك الإلكتروني",
-    "newsletterCta": "اشتراك",
     "rights": "جميع الحقوق محفوظة."
   },
   "common": {

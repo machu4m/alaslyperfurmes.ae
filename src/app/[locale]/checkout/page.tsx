@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useCart } from "@/lib/cart-context";
 import { localize, type Locale, type PaymentMethod } from "@/lib/types";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, formatVariant } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const t = useTranslations("checkout");
@@ -165,7 +165,8 @@ export default function CheckoutPage() {
             {items.map((item) => (
               <li key={item.variantId} className="flex justify-between text-sm text-ink-700">
                 <span>
-                  {localize(locale, item.name_en, item.name_ar)} × {item.quantity}
+                  {localize(locale, item.name_en, item.name_ar)} ({formatVariant(locale, item)}) ×{" "}
+                  {item.quantity}
                 </span>
                 <span>{formatPrice(item.price * item.quantity, locale)}</span>
               </li>

@@ -69,7 +69,7 @@ export default async function ContactPage({
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         <a
-          href={whatsAppLink("Hello Alasly, I have a question.")}
+          href={whatsAppLink("Hello Al Asly, I have a question.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-start gap-3 rounded-lg border border-ink-900/10 p-6 transition hover:border-[#25D366]"
