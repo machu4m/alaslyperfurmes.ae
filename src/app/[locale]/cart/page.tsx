@@ -6,7 +6,7 @@ import { Minus, Plus, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useCart } from "@/lib/cart-context";
 import { localize, type Locale } from "@/lib/types";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, formatVariant } from "@/lib/utils";
 
 export default function CartPage() {
   const t = useTranslations("cart");
@@ -56,7 +56,7 @@ export default function CartPage() {
                       {localize(locale, item.name_en, item.name_ar)}
                     </Link>
                     <p className="mt-1 text-xs text-ink-400">
-                      {t("size", { size: item.size_ml })}
+                      {formatVariant(locale, item)}
                     </p>
                   </div>
                   <button

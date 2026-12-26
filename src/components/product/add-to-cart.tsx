@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { MessageCircle, ShieldCheck } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { localize, type Locale, type Product } from "@/lib/types";
-import { cx, whatsAppLink } from "@/lib/utils";
+import { cx, formatVariant, whatsAppLink } from "@/lib/utils";
 import { PriceTransparency } from "@/components/product/price-transparency";
 import { Link } from "@/i18n/navigation";
 
@@ -41,6 +41,8 @@ export function AddToCart({ product }: { product: Product }) {
       name_ar: product.name_ar,
       image: primaryImage?.url ?? null,
       size_ml: variant.size_ml,
+      label_en: variant.label_en,
+      label_ar: variant.label_ar,
       price: variant.price,
       quantity,
       stock_quantity: variant.stock_quantity,
@@ -49,7 +51,7 @@ export function AddToCart({ product }: { product: Product }) {
     setTimeout(() => setJustAdded(false), 2000);
   }
 
-  const waMessage = `Hello Alasly, I'd like to order ${productName} (${variant.size_ml}ml) x${quantity}.`;
+  const waMessage = `Hello Alasly, I'd like to order ${productName} (${formatVariant(locale, variant)}) x${quantity}.`;
 
   return (
     <div className="space-y-6">
@@ -71,7 +73,7 @@ export function AddToCart({ product }: { product: Product }) {
                   : "border-ink-900/15 text-ink-700 hover:border-oud-500"
               )}
             >
-              {v.size_ml}ml
+              {formatVariant(locale, v)}
             </button>
           ))}
         </div>

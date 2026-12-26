@@ -3,19 +3,26 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { localize, type Gender, type Locale } from "@/lib/types";
-import type { ScentFamily } from "@/lib/types";
+import type { Brand, ScentFamily } from "@/lib/types";
 import { cx } from "@/lib/utils";
 
 const GENDERS: Gender[] = ["men", "women", "unisex"];
-const SIZES = [30, 50, 100];
+const SIZES = [30, 50, 75, 90, 100, 125];
 
-export function Filters({ scentFamilies }: { scentFamilies: ScentFamily[] }) {
+export function Filters({
+  scentFamilies,
+  brands,
+}: {
+  scentFamilies: ScentFamily[];
+  brands: Brand[];
+}) {
   const t = useTranslations("shop.filters");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const brand = searchParams.get("brand");
   const gender = searchParams.get("gender");
   const scentFamily = searchParams.get("scentFamily");
   const size = searchParams.get("size");
@@ -34,7 +41,7 @@ export function Filters({ scentFamilies }: { scentFamilies: ScentFamily[] }) {
     router.push(pathname);
   }
 
-  const hasActiveFilters = Boolean(gender || scentFamily || size);
+  const hasActiveFilters = Boolean(brand || gender || scentFamily || size);
 
   return (
     <div className="space-y-8">
@@ -52,6 +59,31 @@ export function Filters({ scentFamilies }: { scentFamilies: ScentFamily[] }) {
           </button>
         )}
       </div>
+
+      {brands.length > 0 && (
+        <fieldset>
+          <legend className="text-xs font-semibold uppercase tracking-wide text-ink-400">
+            {t("brand")}
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {brands.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setParam("brand", brand === b.slug ? null : b.slug)}
+                className={cx(
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  brand === b.slug
+                    ? "border-oud-500 bg-oud-500 text-white"
+                    : "border-ink-900/15 text-ink-700 hover:border-oud-500"
+                )}
+              >
+                {localize(locale, b.name_en, b.name_ar)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <fieldset>
         <legend className="text-xs font-semibold uppercase tracking-wide text-ink-400">

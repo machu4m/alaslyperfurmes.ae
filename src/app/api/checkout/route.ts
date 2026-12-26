@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
-import { generateOrderNumber } from "@/lib/utils";
+import { formatVariant, generateOrderNumber } from "@/lib/utils";
 
 export const runtime = "nodejs";
 
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const { data: variants, error: variantsError } = await supabase
     .from("product_variants")
     .select(
-      "id, sku, size_ml, price, stock_quantity, batch_code, product_id, products(name_en, name_ar)"
+      "id, sku, size_ml, label_en, label_ar, price, stock_quantity, batch_code, product_id, products(name_en, name_ar)"
     )
     .in("id", variantIds);
 
@@ -73,6 +73,8 @@ export async function POST(request: Request) {
       productId: variant.product_id,
       sku: variant.sku,
       sizeMl: variant.size_ml,
+      labelEn: variant.label_en as string | null,
+      labelAr: variant.label_ar as string | null,
       unitPrice: variant.price,
       quantity: item.quantity,
       lineTotal: variant.price * item.quantity,
@@ -125,6 +127,8 @@ export async function POST(request: Request) {
       product_name_en: item.nameEn,
       product_name_ar: item.nameAr,
       size_ml: item.sizeMl,
+      variant_label_en: item.labelEn,
+      variant_label_ar: item.labelAr,
       unit_price: item.unitPrice,
       quantity: item.quantity,
       line_total: item.lineTotal,
@@ -162,7 +166,11 @@ export async function POST(request: Request) {
         currency: "aed",
         unit_amount: Math.round(item.unitPrice * 100),
         product_data: {
-          name: `${locale === "ar" ? item.nameAr : item.nameEn} (${item.sizeMl}ml)`,
+          name: `${locale === "ar" ? item.nameAr : item.nameEn} (${formatVariant(locale, {
+            size_ml: item.sizeMl,
+            label_en: item.labelEn,
+            label_ar: item.labelAr,
+          })})`,
         },
       },
     })),

@@ -35,6 +35,7 @@
     "filters": {
       "title": "Filters",
       "clearAll": "Clear All",
+      "brand": "Brand",
       "gender": "Gender",
       "genderMen": "Men",
       "genderWomen": "Women",

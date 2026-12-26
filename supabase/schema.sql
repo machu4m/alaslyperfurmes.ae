@@ -55,12 +55,26 @@ create table collections (
 );
 
 -- ---------------------------------------------------------------------
+-- Brands (the perfume houses Al Asly resells)
+-- ---------------------------------------------------------------------
+create table brands (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  name_en text not null,
+  name_ar text not null,
+  sort_order int not null default 0
+);
+
+-- ---------------------------------------------------------------------
 -- Products
 -- ---------------------------------------------------------------------
 create table products (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
+  brand_id uuid references brands (id) on delete set null,
 
+  -- Includes the brand ("Parfums de Marly Layton"), so carts, orders,
+  -- WhatsApp messages and page titles are complete on their own.
   name_en text not null,
   name_ar text not null,
 
@@ -101,6 +115,7 @@ create trigger products_set_updated_at
 
 create index products_is_active_idx on products (is_active);
 create index products_gender_idx on products (gender);
+create index products_brand_id_idx on products (brand_id);
 
 -- Product <-> scent family (many-to-many: a perfume can blend families)
 create table product_scent_families (
@@ -139,6 +154,10 @@ create table product_variants (
   product_id uuid not null references products (id) on delete cascade,
   sku text unique not null,
   size_ml int not null,
+  -- Tells same-size variants apart: "Tester", "Luxe Edition", "Round Box".
+  -- Null for a standard boxed bottle.
+  label_en text,
+  label_ar text,
   price numeric(10, 2) not null check (price >= 0),
   -- the "before" price shown crossed out next to `price` for price-transparency
   -- display (retail/MSRP vs. the actual Al Asly sell price)
@@ -164,6 +183,14 @@ create index product_variants_product_id_idx on product_variants (product_id);
 create unique index product_variants_one_default_per_product
   on product_variants (product_id)
   where is_default;
+
+-- Dealer cost lives in its own table because product_variants is readable by
+-- anyone with the public key. RLS is on with no policies: service_role only.
+create table variant_costs (
+  variant_id uuid primary key references product_variants (id) on delete cascade,
+  dealer_cost numeric(10, 2) not null check (dealer_cost >= 0),
+  updated_at timestamptz not null default now()
+);
 
 -- ---------------------------------------------------------------------
 -- Images
@@ -287,6 +314,8 @@ create table order_items (
   product_name_en text not null,
   product_name_ar text not null,
   size_ml int not null,
+  variant_label_en text,
+  variant_label_ar text,
   unit_price numeric(10, 2) not null,
   quantity int not null check (quantity > 0),
   line_total numeric(10, 2) not null,
@@ -335,11 +364,13 @@ $$ language plpgsql;
 
 alter table scent_families enable row level security;
 alter table collections enable row level security;
+alter table brands enable row level security;
 alter table products enable row level security;
 alter table product_scent_families enable row level security;
 alter table product_collections enable row level security;
 alter table product_notes enable row level security;
 alter table product_variants enable row level security;
+alter table variant_costs enable row level security;
 alter table product_images enable row level security;
 alter table journal_posts enable row level security;
 alter table journal_post_scent_families enable row level security;
@@ -348,6 +379,7 @@ alter table order_items enable row level security;
 
 create policy "scent_families are public" on scent_families for select using (true);
 create policy "collections are public" on collections for select using (true);
+create policy "brands are public" on brands for select using (true);
 create policy "active products are public" on products for select using (is_active = true);
 create policy "product_scent_families are public" on product_scent_families for select using (true);
 create policy "product_collections are public" on product_collections for select using (true);
@@ -357,4 +389,4 @@ create policy "product_images are public" on product_images for select using (tr
 create policy "published journal posts are public" on journal_posts for select using (is_published = true);
 create policy "journal_post_scent_families are public" on journal_post_scent_families for select using (true);
 
--- orders / order_items: no policies -> only accessible via service_role (server-side)
+-- orders / order_items / variant_costs: no policies -> only accessible via service_role (server-side)

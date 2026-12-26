@@ -49,12 +49,12 @@ with new_product as (
   ) returning id
 )
 insert into product_notes (product_id, position, name_en, name_ar, sort_order)
-select id, 'top', 'Saffron', 'زعفران', 1 from new_product
-union all select id, 'top', 'Cardamom', 'هيل', 2 from new_product
-union all select id, 'middle', 'Rose', 'ورد', 1 from new_product
-union all select id, 'middle', 'Amber', 'عنبر', 2 from new_product
-union all select id, 'base', 'Cambodian Oud', 'عود كمبودي', 1 from new_product
-union all select id, 'base', 'Musk', 'مسك', 2 from new_product;
+select id, 'top'::note_position, 'Saffron', 'زعفران', 1 from new_product
+union all select id, 'top'::note_position, 'Cardamom', 'هيل', 2 from new_product
+union all select id, 'middle'::note_position, 'Rose', 'ورد', 1 from new_product
+union all select id, 'middle'::note_position, 'Amber', 'عنبر', 2 from new_product
+union all select id, 'base'::note_position, 'Cambodian Oud', 'عود كمبودي', 1 from new_product
+union all select id, 'base'::note_position, 'Musk', 'مسك', 2 from new_product;
 
 insert into product_scent_families (product_id, scent_family_id, is_primary)
 select p.id, sf.id, true from products p, scent_families sf
@@ -100,12 +100,12 @@ with new_product as (
   ) returning id
 )
 insert into product_notes (product_id, position, name_en, name_ar, sort_order)
-select id, 'top', 'Bergamot', 'برغموت', 1 from new_product
-union all select id, 'top', 'Mandarin', 'يوسفي', 2 from new_product
-union all select id, 'middle', 'Jasmine', 'ياسمين', 1 from new_product
-union all select id, 'middle', 'Lily of the Valley', 'زنبق الوادي', 2 from new_product
-union all select id, 'base', 'Sandalwood', 'خشب الصندل', 1 from new_product
-union all select id, 'base', 'White Musk', 'مسك أبيض', 2 from new_product;
+select id, 'top'::note_position, 'Bergamot', 'برغموت', 1 from new_product
+union all select id, 'top'::note_position, 'Mandarin', 'يوسفي', 2 from new_product
+union all select id, 'middle'::note_position, 'Jasmine', 'ياسمين', 1 from new_product
+union all select id, 'middle'::note_position, 'Lily of the Valley', 'زنبق الوادي', 2 from new_product
+union all select id, 'base'::note_position, 'Sandalwood', 'خشب الصندل', 1 from new_product
+union all select id, 'base'::note_position, 'White Musk', 'مسك أبيض', 2 from new_product;
 
 insert into product_scent_families (product_id, scent_family_id, is_primary)
 select p.id, sf.id, true from products p, scent_families sf
@@ -148,11 +148,11 @@ with new_product as (
   ) returning id
 )
 insert into product_notes (product_id, position, name_en, name_ar, sort_order)
-select id, 'top', 'Grapefruit', 'جريب فروت', 1 from new_product
-union all select id, 'top', 'Sea Notes', 'نفحات بحرية', 2 from new_product
-union all select id, 'middle', 'Lavender', 'خزامى', 1 from new_product
-union all select id, 'base', 'Ambergris', 'كهرمان', 1 from new_product
-union all select id, 'base', 'Cedarwood', 'خشب الأرز', 2 from new_product;
+select id, 'top'::note_position, 'Grapefruit', 'جريب فروت', 1 from new_product
+union all select id, 'top'::note_position, 'Sea Notes', 'نفحات بحرية', 2 from new_product
+union all select id, 'middle'::note_position, 'Lavender', 'خزامى', 1 from new_product
+union all select id, 'base'::note_position, 'Ambergris', 'كهرمان', 1 from new_product
+union all select id, 'base'::note_position, 'Cedarwood', 'خشب الأرز', 2 from new_product;
 
 insert into product_scent_families (product_id, scent_family_id, is_primary)
 select p.id, sf.id, true from products p, scent_families sf

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { localize, type Locale, type OrderConfirmation } from "@/lib/types";
+import { formatVariant } from "@/lib/utils";
 
 function SuccessContent() {
   const t = useTranslations("checkout");
@@ -55,7 +56,13 @@ function SuccessContent() {
                 <p className="font-medium text-ink-900">
                   {localize(locale, item.product_name_en, item.product_name_ar)}{" "}
                   <span className="text-ink-400">
-                    · {item.size_ml}ml × {item.quantity}
+                    ·{" "}
+                    {formatVariant(locale, {
+                      size_ml: item.size_ml,
+                      label_en: item.variant_label_en,
+                      label_ar: item.variant_label_ar,
+                    })}{" "}
+                    × {item.quantity}
                   </span>
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-400">

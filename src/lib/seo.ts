@@ -89,8 +89,8 @@ export function buildProductDescription(
 
   const prefix =
     locale === "ar"
-      ? `${name}${conc ? ` (${conc})` : ""} — عطر أصلي ١٠٠٪ من الأصلي، مصدره مباشر من موزعين معتمدين في دبي، الإمارات.`
-      : `${name}${conc ? ` (${conc})` : ""} — 100% authentic Al Asly perfume, sourced directly from authorized dealers in Dubai, UAE.`;
+      ? `${name}${conc ? ` (${conc})` : ""} — عطر أصلي ١٠٠٪ لدى الأصلي، مصدره مباشر من موزعين معتمدين في دبي، الإمارات.`
+      : `${name}${conc ? ` (${conc})` : ""} — 100% authentic at Al Asly, sourced directly from authorized dealers in Dubai, UAE.`;
 
   const full = shortDescription ? `${prefix} ${shortDescription}` : prefix;
   return truncateForMeta(full, 160);

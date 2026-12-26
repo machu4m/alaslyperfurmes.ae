@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { Filters } from "@/components/shop/filters";
 import { ProductGrid } from "@/components/shop/product-grid";
-import { getProducts, getScentFamilies } from "@/lib/queries";
+import { getBrands, getProducts, getScentFamilies } from "@/lib/queries";
 import type { Gender, Locale, ProductFilters } from "@/lib/types";
 import { buildAlternates } from "@/lib/seo";
 
@@ -38,6 +38,7 @@ export default async function ShopPage({
 
   const filters: ProductFilters = {
     gender: searchParams.gender as Gender | undefined,
+    brand: searchParams.brand,
     scentFamily: searchParams.scentFamily,
     size: searchParams.size ? Number(searchParams.size) : undefined,
     minPrice: searchParams.minPrice ? Number(searchParams.minPrice) : undefined,
@@ -45,9 +46,10 @@ export default async function ShopPage({
     sort: searchParams.sort as ProductFilters["sort"],
   };
 
-  const [products, scentFamilies] = await Promise.all([
+  const [products, scentFamilies, brands] = await Promise.all([
     getProducts(filters),
     getScentFamilies(),
+    getBrands(),
   ]);
 
   return (
@@ -63,7 +65,7 @@ export default async function ShopPage({
 
       <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <Filters scentFamilies={scentFamilies} />
+          <Filters scentFamilies={scentFamilies} brands={brands} />
         </aside>
         <ProductGrid products={products} />
       </div>

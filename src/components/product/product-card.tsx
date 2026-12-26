@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Locale, Product } from "@/lib/types";
 import { localize } from "@/lib/types";
+import { displayVariant, formatVariant } from "@/lib/utils";
 import { PriceTransparency } from "@/components/product/price-transparency";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -10,11 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   const primaryImage =
     product.images.find((i) => i.is_primary) ?? product.images[0];
-  // Card shows pricing for the cheapest size, same as the previous "from" price.
-  const cardVariant = product.variants.reduce<Product["variants"][number] | null>(
-    (cheapest, v) => (!cheapest || v.price < cheapest.price ? v : cheapest),
-    null
-  );
+  const cardVariant = displayVariant(product);
   const primaryFamily = product.scent_families[0];
 
   return (
@@ -52,6 +49,9 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       {cardVariant && (
         <div className="mt-1.5">
+          <p className="mb-1 text-xs text-ink-400">
+            {formatVariant(locale, cardVariant)}
+          </p>
           <PriceTransparency
             price={cardVariant.price}
             retailPrice={cardVariant.retail_price}
